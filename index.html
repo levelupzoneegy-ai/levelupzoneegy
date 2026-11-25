@@ -109,9 +109,12 @@
           Open Daily • تفعيل سريع
         </span>
       </div>
-      <div class="flex items-center gap-4 text-slate-400 font-mono text-[11px]">
+<div class="flex items-center gap-3 text-slate-400 font-mono text-[11px]">
         <span><i class="fa-brands fa-instagram text-pink-400 mr-1"></i>@levelupzoneegy</span>
-        <span class="hidden sm:inline"><i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i>01021020388</span>
+        <select id="globalHotlineSelect" onchange="syncHotlineSelection(this.value)" class="bg-slate900 border border-emerald-500/40 rounded-lg px-2 py-1 text-emerald-300 font-mono font-bold focus:outline-none">
+          <option value="201021020388">Support 1: 01021020388</option>
+          <option value="201111496238">Support 2: 01111496238</option>
+        </select>
       </div>
     </div>
   </div>
@@ -516,11 +519,11 @@
     </div>
   </footer>
 
-  <!-- FLOATING WHATSAPP -->
-  <a href="https://wa.me/201021020388?text=Hello%20Level%20Up%20Zone,%20I%20want%20to%20order!" target="_blank" class="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-black font-black text-xs shadow-lg hover:scale-105 transition">
+<!-- FLOATING WHATSAPP -->
+  <button type="button" onclick="openSupportWhatsApp()" class="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-black font-black text-xs shadow-lg hover:scale-105 transition">
     <i class="fa-brands fa-whatsapp text-lg"></i>
     <span>WhatsApp Support</span>
-  </a>
+  </button>
 
   <!-- SLIDE-OVER CART DRAWER -->
   <div id="cartBackdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 hidden bg-black/80"></div>
@@ -564,25 +567,7 @@
           <option value="Telda (@anasshossammm)">🔹 Telda (@anasshossammm)</option>
         </select>
       </div>
-
-      <div>
-        <label class="block text-[11px] font-bold uppercase tracking-wider text-purple-300 mb-1.5">2. Choose WhatsApp Hotline</label>
-        <div class="grid grid-cols-2 gap-2">
-          <label class="cursor-pointer">
-            <input type="radio" name="whatsappHotline" value="201021020388" checked class="peer hidden">
-            <div class="p-2.5 rounded-xl bg-obsidian border border-purple-500/30 peer-checked:border-emerald-400 peer-checked:bg-emerald-950/40 text-center text-xs font-mono font-bold text-white transition">
-              <i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i> 01021020388
-            </div>
-          </label>
-          <label class="cursor-pointer">
-            <input type="radio" name="whatsappHotline" value="201111496238" class="peer hidden">
-            <div class="p-2.5 rounded-xl bg-obsidian border border-purple-500/30 peer-checked:border-emerald-400 peer-checked:bg-emerald-950/40 text-center text-xs font-mono font-bold text-white transition">
-              <i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i> 01111496238
-            </div>
-          </label>
-        </div>
-      </div>
-
+    
       <div class="flex items-center justify-between pt-1">
         <span class="text-xs font-bold text-slate-300 uppercase">Total Amount:</span>
         <span id="cartTotalDisplay" class="text-2xl font-display font-black text-amber-300">0 EGP</span>
@@ -629,7 +614,7 @@
         image: 'https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_Robbery_With_Logo_landscape.0sjdgaq91u2yn.jpg?akim=1&imdensity=1&imwidth=600',
         slots: {
           pri5: { label: 'Primary PS5', price: 2200, oldPrice: 2300, available: true },
-          sec:  { label: 'Secondary PS5', price: 1400, oldPrice: 1600, available: true }
+          sec:  { label: 'Secondary PS5', price: 1500, oldPrice: 1600, available: true }
         },
         defaultSlot: 'pri5',
         note: 'Explore Vice City and Leonida on launch day directly on PlayStation 5.'
@@ -643,7 +628,7 @@
         image: 'https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_Robbery_With_Logo_landscape.0sjdgaq91u2yn.jpg?akim=1&imdensity=1&imwidth=600',
         slots: {
           pri5: { label: 'Primary PS5', price: 2500, oldPrice: 2600, available: true },
-          sec:  { label: 'Secondary PS5', price: 1700, oldPrice: 1900, available: true }
+          sec:  { label: 'Secondary PS5', price: 1800, oldPrice: 1900, available: true }
         },
         defaultSlot: 'pri5',
         note: 'Ultimate edition rewards & bonus cash on Secondary & Primary slot.'
@@ -656,8 +641,8 @@
         filterGroup: 'flagship',
         image: 'https://image.api.playstation.com/vulcan/ap/rnd/202605/1419/63142285b9e04bc0ef3f6af46b665ecea4e47bfa311eb217.jpg?w=440',
         slots: {
-          pri5: { label: 'Primary PS5', price: 2200, oldPrice: null, available: true },
-          sec:  { label: 'Secondary PS5', price: 1800, oldPrice: null, available: true }
+          pri5: { label: 'Primary PS5', price: 2000, oldPrice: 2200, available: true },
+          sec:  { label: 'Secondary PS5', price: 1600, oldPrice: null, available: true }
         },
         defaultSlot: 'pri5',
         note: 'Tactical campaign and high-octane Warzone & multiplayer combat.'
@@ -804,6 +789,21 @@
         defaultSlot: 'pri5',
         note: 'Best Storyline Game a playstation classic Save More Than 50%.'
       },
+            {
+        id: 'AWayOut',
+        title: 'A Way Out',
+        arabicTag: 'خصم خاص لفترة محدودة ✨',
+        platforms: 'PS5 / PS4',
+        filterGroup: 'deals',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlK8rnUsmotME0dlcs5QEqN9UaPiP04BM3YVdTkkl28Q&s=10',
+        slots: {
+          pri5: { label: 'Primary PS5', price: 200, oldPrice: 500, available: true },
+          pri4: { label: 'Primary PS4', price: 150, oldPrice: 350, available: true },
+          sec:  { label: 'Secondary PS5', price: 100, oldPrice: 200, available: true }
+        },
+        defaultSlot: 'pri5',
+        note: 'Best Storyline Game a playstation classic Save More Than 50%.'
+      },
       {
         id: 'LastOfUs-Remastered',
         title: 'Last Of Us Remastered',
@@ -828,6 +828,21 @@
         image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLUMNqskguvBScppMFxK0TtjePeMhYfttfxMMsOK87lA&s=10',
         slots: {
           pri5: { label: 'Primary PS5', price: 700, oldPrice: 900, available: true },
+          pri4: { label: 'Primary PS4', price: 400, oldPrice: 650, available: true },
+          sec:  { label: 'Secondary PS5', price: 300, oldPrice: 450, available: true }
+        },
+        defaultSlot: 'pri5',
+        note: 'Five Years later, deadly journey across USA.'
+      },
+            {
+        id: 'CallOfDutyBlackOps2',
+        title: 'Call Of Duty Black Ops II',
+        arabicTag: 'Purple Friday',
+        platforms: 'PS5 / PS4',
+        filterGroup: 'deals',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLUMNqskguvBScppMFxK0TtjePeMhYfttfxMMsOK87lA&s=10',
+        slots: {
+          pri5: { label: 'Primary PS5', price: 600, oldPrice: 900, available: true },
           pri4: { label: 'Primary PS4', price: 400, oldPrice: 650, available: true },
           sec:  { label: 'Secondary PS5', price: 300, oldPrice: 450, available: true }
         },
@@ -878,7 +893,21 @@
         defaultSlot: 'pri5',
         note: 'Fighting at Discount 90%.'
       },
-      
+                  {
+        id: 'It-Takes-two',
+        title: 'It Takes 2',
+        arabicTag: 'خصم خاص لفترة محدودة ✨',
+        platforms: 'PS5 / PS4',
+        filterGroup: 'deals',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBHkefgMMRzFdpppg6-q5VI0OCne17n9zgCgy-4xDcWg&s=10',
+        slots: {
+          pri5: { label: 'Primary PS5', price: 200, oldPrice: 350, available: true },
+          pri4: { label: 'Primary PS4', price: 150, oldPrice: 300, available: true },
+          sec:  { label: 'Secondary PS5', price: 100, oldPrice: 250, available: true }
+        },
+        defaultSlot: 'pri5',
+        note: 'Discount 80%.'
+      },
       {
     
         id: 'Tekken7',
@@ -894,6 +923,22 @@
         },
         defaultSlot: 'pri5',
         note: 'Fighting at Discount 90%.'
+      },
+           {
+    
+        id: 'Granturismo7',
+        title: 'Gran Turismo 7',
+        arabicTag: 'Level Friday',
+        platforms: 'PS5 / PS4',
+        filterGroup: 'deals',
+        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuub-uiEbKHj1MnpWDe4V2BGb5Yx16fnPtUSsmPbMgOw&s=10',
+        slots: {
+          pri5: { label: 'Primary PS5', price: 1600, oldPrice: 2350, available: true },
+          pri4: { label: 'Primary PS4', price: 1200, oldPrice: 1600, available: true },
+          sec:  { label: 'Secondary PS5', price: 850, oldPrice: 1250, available: true }
+        },
+        defaultSlot: 'pri5',
+        note: 'Discount 90%.'
       },
                   {
         id: 'MortalKombat-11',
@@ -2049,7 +2094,162 @@
       const msg = 'السلام عليكم LEVEL UP ZONE، بخصوص "' + title + '" (' + variant + ')، متى ستتوفر مجدداً؟';
       window.open('https://wa.me/201021020388?text=' + encodeURIComponent(msg), '_blank');
     }
+// WHATSAPP ORDERS & PORTAL LOGGING
+    const PORTAL_API_URL = 'https://script.google.com/macros/s/AKfycbzjEs66_J_4XqBslROh-Kf0oO5N11-k_WAmtEaVYzrsCim0ZDk0lZjFNjjIDUnVl4N7SQ/exec';
 
+    function getActiveHotline() {
+      const radio = document.querySelector('input[name="whatsappHotline"]:checked');
+      const globalSel = document.getElementById('globalHotlineSelect');
+      return (radio && radio.value) || (globalSel && globalSel.value) || '201021020388';
+    }
+
+    function syncHotlineSelection(number) {
+      const radio = document.querySelector(`input[name="whatsappHotline"][value="${number}"]`);
+      if (radio) radio.checked = true;
+      const globalSel = document.getElementById('globalHotlineSelect');
+      if (globalSel) globalSel.value = number;
+      showNotification('Switched WhatsApp line to 0' + number.slice(2));
+    }
+
+    function openSupportWhatsApp() {
+      const hotline = getActiveHotline();
+      window.open('https://wa.me/' + hotline + '?text=' + encodeURIComponent('Hello Level Up Zone, I want to order!'), '_blank');
+    }
+
+    function logOrderToPortal(orderPayload) {
+      if (!PORTAL_API_URL || PORTAL_API_URL.includes('PASTE_YOUR')) return;
+      fetch(PORTAL_API_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderPayload)
+      }).catch(err => console.error('Portal log failed:', err));
+    }
+
+    function checkoutOnWhatsApp() {
+      if (shoppingCart.length === 0) return showNotification('Please add an item to your cart first!');
+
+      const payment = document.getElementById('checkoutPaymentSelect').value;
+      const hotline = getActiveHotline();
+      const total = shoppingCart.reduce((acc, item) => acc + item.price, 0);
+      const itemsSummary = shoppingCart.map(i => `${i.title} (${i.variant})`).join(' | ');
+
+      logOrderToPortal({
+        items: itemsSummary,
+        total: total,
+        payment: payment,
+        hotline: '0' + hotline.slice(2)
+      });
+
+      const lines = [
+        '🎮 *NEW ORDER — LEVEL UP ZONE* 🇪🇬',
+        '━━━━━━━━━━━━━━━━━━━━━',
+        ...shoppingCart.map((item, idx) => `${idx + 1}. *${item.title}* (${item.variant}) — *${item.price.toLocaleString()} EGP*`),
+        '━━━━━━━━━━━━━━━━━━━━━',
+        `*Total Amount:* ${total.toLocaleString()} EGP`,
+        `💳 *Payment Method:* ${payment}`,
+        '📸 Sending payment screenshot for Fast & Guaranteed activation!'
+      ];
+
+      window.open('https://wa.me/' + hotline + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+    }
+
+    function whatsappGameDirect(gameId) {
+      const game = GAMES_DATA.find(g => g.id === gameId);
+      if (!game) return;
+      const slot = game.slots[activeGameSlots[gameId] || game.defaultSlot];
+      const hotline = getActiveHotline();
+
+      logOrderToPortal({
+        items: `${game.title} (${slot.label})`,
+        total: slot.price,
+        payment: 'Direct WhatsApp',
+        hotline: '0' + hotline.slice(2)
+      });
+
+      const lines = [
+        '🎮 *INSTANT GAME ORDER — LEVEL UP ZONE* 🇪🇬',
+        '▫️ *Game:* ' + game.title,
+        '▫️ *Slot:* ' + slot.label,
+        '💰 *Price:* ' + slot.price.toLocaleString() + ' EGP',
+        '📸 Sending transfer screenshot now!'
+      ];
+      window.open('https://wa.me/' + hotline + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+    }
+
+    function whatsappPlusDirect(planId) {
+      const plan = PSPLUS_DATA.find(p => p.id === planId);
+      if (!plan) return;
+      const slot = plan.slots[activePlusSlots[planId] || plan.defaultSlot];
+      const hotline = getActiveHotline();
+
+      logOrderToPortal({
+        items: `${plan.title} (${slot.label})`,
+        total: slot.price,
+        payment: 'Direct WhatsApp',
+        hotline: '0' + hotline.slice(2)
+      });
+
+      const lines = [
+        '👑 *PS PLUS ORDER — LEVEL UP ZONE* 🎮',
+        '▫️ *Plan:* ' + plan.title,
+        '▫️ *Slot:* ' + slot.label,
+        '💰 *Price:* ' + slot.price.toLocaleString() + ' EGP',
+        '📸 Sending transfer screenshot now!'
+      ];
+      window.open('https://wa.me/' + hotline + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+    }
+
+    function whatsappBundleDirect(bundleId) {
+      const bundle = BUNDLES_DATA.find(b => b.id === bundleId);
+      if (!bundle) return;
+      const hotline = getActiveHotline();
+
+      logOrderToPortal({
+        items: bundle.title,
+        total: bundle.price,
+        payment: 'Direct WhatsApp',
+        hotline: '0' + hotline.slice(2)
+      });
+
+      const lines = [
+        '🔥 *OFFICIAL BUNDLE ORDER — LEVEL UP ZONE* 🇪🇬',
+        '▫️ *Bundle:* ' + bundle.title,
+        '▫️ *Includes:* ' + bundle.includes.join(' + '),
+        '💰 *Bundle Price:* ' + bundle.price.toLocaleString() + ' EGP',
+        '📸 Sending transfer screenshot now!'
+      ];
+      window.open('https://wa.me/' + hotline + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+    }
+
+    function whatsappServiceDirect(serviceId) {
+      const srv = SERVICES_DATA.find(s => s.id === serviceId);
+      if (!srv) return;
+      const slot = srv.slots[activeServiceSlots[serviceId] || srv.defaultSlot];
+      const hotline = getActiveHotline();
+
+      logOrderToPortal({
+        items: `${srv.title} (${slot.label})`,
+        total: slot.price,
+        payment: 'Direct WhatsApp',
+        hotline: '0' + hotline.slice(2)
+      });
+
+      const lines = [
+        '🚀 *DIGITAL SERVICE ORDER — LEVEL UP ZONE* 🇪🇬',
+        '▫️ *Service:* ' + srv.title,
+        '▫️ *Package:* ' + slot.label,
+        '💰 *Price:* ' + slot.price.toLocaleString() + ' EGP',
+        '📸 Sending transfer screenshot now!'
+      ];
+      window.open('https://wa.me/' + hotline + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+    }
+
+    function whatsappRestockInquiry(title, variant) {
+      const hotline = getActiveHotline();
+      const msg = 'السلام عليكم LEVEL UP ZONE، بخصوص "' + title + '" (' + variant + ')، متى ستتوفر مجدداً؟';
+      window.open('https://wa.me/' + hotline + '?text=' + encodeURIComponent(msg), '_blank');
+    }
     function copyValue(text, label) {
       navigator.clipboard?.writeText(text).catch(() => {
         const area = document.createElement('textarea');
