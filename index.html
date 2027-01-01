@@ -89,10 +89,64 @@
       box-shadow: 0 16px 36px -10px rgba(168, 85, 247, 0.38);
       transform: translateY(-3px);
     }
+        /* === NEW YEAR 2027 VIBE === */
+    @keyframes nyShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .ny-banner-bg {
+      background: linear-gradient(90deg, #4c1d95, #a855f7, #eab308, #7e22ce, #4c1d95);
+      background-size: 300% 300%;
+      animation: nyShimmer 8s ease infinite;
+    }
+    .ny-gold-glow {
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.35), inset 0 0 12px rgba(168, 85, 247, 0.25);
+    }
+    #nySparklesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
   </style>
 </head>
 
 <body class="bg-obsidian text-slate-100 font-sans antialiased selection:bg-neon-purple selection:text-white relative min-h-screen">
+  <!-- LIGHTWEIGHT NEW YEAR 2027 SPARKLES -->
+  <canvas id="nySparklesCanvas"></canvas>
+
+  <!-- NEW YEAR 2027 PROMO BANNER -->
+  <div id="nyPromoBanner" class="ny-banner-bg text-white py-2.5 px-3 text-xs relative z-50 border-b border-amber-300/50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-center">
+      <span class="font-display font-black tracking-wide drop-shadow">
+        🎆 HAPPY NEW YEAR 2027!
+      </span>
+      <span class="font-bold text-amber-100">
+        Use code
+        <code class="mx-1 px-2 py-0.5 rounded-md bg-black/50 border border-amber-300/60 text-amber-300 font-mono font-black">NEWYEAR2027</code>
+        for <strong class="text-white">100 EGP OFF</strong> your cart!
+      </span>
+      <button
+        type="button"
+        onclick="copyValue('NEWYEAR2027', 'New Year Code (NEWYEAR2027)')"
+        class="px-2.5 py-1 rounded-lg bg-black/60 hover:bg-black text-amber-300 font-black text-[11px] border border-amber-300/50 transition"
+      >
+        <i class="fa-regular fa-copy mr-1"></i>Copy Code
+      </button>
+      <button
+        type="button"
+        onclick="document.getElementById('nyPromoBanner').remove()"
+        aria-label="Close banner"
+        class="ml-1 text-white/80 hover:text-white text-sm leading-none"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
 
   <!-- TOP BAR -->
   <div class="bg-obsidian900 border-b border-purple-500/25 py-2 px-3 sm:px-6 text-xs relative z-40">
@@ -524,8 +578,58 @@
   <!-- SLIDE-OVER CART DRAWER -->
   <div id="cartBackdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 hidden bg-black/80"></div>
 
-  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-obsidian900 border-l border-purple-500/40 shadow-neon-md transform translate-x-full transition-transform duration-300 flex flex-col justify-between">
-<div class="p-4 pb-8 border-t border-purple-500/30 bg-slate950 space-y-2.5 max-h-[72vh] overflow-y-auto">
+    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-obsidian900 border-l border-purple-500/40 shadow-neon-md transform translate-x-full transition-transform duration-300 flex flex-col justify-between">
+    <!-- Cart Header -->
+    <div class="p-4 border-b border-purple-500/30 bg-slate950 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2.5">
+        <i class="fa-solid fa-cart-shopping text-neon-light text-base"></i>
+        <h3 class="font-display font-black text-white text-base tracking-wide">Your Cart</h3>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400/20 text-amber-300 border border-amber-400/40">2027 ✨</span>
+      </div>
+      <button type="button" onclick="toggleCartDrawer(false)" class="w-8 h-8 rounded-xl bg-slate900 hover:bg-rose-600/80 text-slate-300 hover:text-white flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+    <!-- Checkout Form & Discount Area -->
+    <div class="p-4 pb-6 border-t border-purple-500/30 bg-slate950 space-y-3 max-h-[68vh] overflow-y-auto shrink-0">
+      <!-- DISCOUNT CODE AREA -->
+      <div class="p-3 rounded-2xl bg-obsidian border border-amber-400/40 ny-gold-glow space-y-2">
+        <label for="discountCodeInput" class="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-amber-300">
+          <span><i class="fa-solid fa-ticket mr-1"></i> Promo / Discount Code</span>
+          <span class="text-[10px] text-purple-300 font-bold">New Year Deals 🎆</span>
+        </label>
+        <div class="flex items-center gap-2">
+          <input
+            type="text"
+            id="discountCodeInput"
+            placeholder="Enter code (e.g. NEWYEAR2027)"
+            onkeydown="if(event.key==='Enter'){ event.preventDefault(); applyDiscountCode(); }"
+            class="flex-1 bg-slate900 border border-purple-500/40 rounded-xl px-3 py-2 text-xs font-mono font-bold uppercase text-white placeholder-slate-400 focus:outline-none focus:border-amber-400"
+          >
+          <button
+            type="button"
+            onclick="applyDiscountCode()"
+            class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-black font-black text-xs uppercase transition shrink-0"
+          >
+            Apply
+          </button>
+          <button
+            type="button"
+            id="removeDiscountBtn"
+            onclick="removeDiscountCode()"
+            class="hidden px-2.5 py-2 rounded-xl bg-rose-950 hover:bg-rose-600 text-rose-300 hover:text-white font-black text-xs border border-rose-500/40 transition shrink-0"
+            title="Remove code"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <p id="discountMessage" class="hidden text-[11px] font-bold"></p>
+      </div>
+
       <div class="space-y-2">
         <label class="block text-[11px] font-bold uppercase tracking-wider text-amber-300">1. Your Name & WhatsApp Number (Required)</label>
         <input 
@@ -569,6 +673,33 @@
         </div>
       </div>
 
+      <!-- Price Breakdown -->
+      <div class="space-y-1 pt-1 border-t border-purple-500/20">
+        <div id="cartSubtotalRow" class="hidden flex items-center justify-between text-xs text-slate-400">
+          <span>Subtotal:</span>
+          <span id="cartSubtotalDisplay" class="font-bold">0 EGP</span>
+        </div>
+        <div id="cartDiscountRow" class="hidden flex items-center justify-between text-xs text-emerald-400 font-bold">
+          <span id="cartDiscountLabel">Discount:</span>
+          <span id="cartDiscountDisplay">-0 EGP</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-300 uppercase">Total Amount:</span>
+          <span id="cartTotalDisplay" class="text-xl font-display font-black text-amber-300">0 EGP</span>
+        </div>
+      </div>
+
+      <button onclick="checkoutOnWhatsApp()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-black font-black text-xs uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2">
+        <i class="fa-brands fa-whatsapp text-base"></i> Send Order via WhatsApp
+      </button>
+
+      <button onclick="checkoutDirectlyToSheet()" class="w-full py-3 rounded-xl bg-gradient-to-r from-neon-violet to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-black text-xs uppercase tracking-wider shadow-neon-xs transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-paper-plane text-sm"></i> Send Order Directly
+      </button>
+    </div>
+  </aside>
+
+
       <div class="flex items-center justify-between pt-1">
         <span class="text-xs font-bold text-slate-300 uppercase">Total Amount:</span>
         <span id="cartTotalDisplay" class="text-xl font-display font-black text-amber-300">0 EGP</span>
@@ -593,6 +724,21 @@
   <!-- JAVASCRIPT LOGIC -->
   <script>
     const FALLBACK_IMG = 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=500&auto=format&fit=crop&q=75';
+    // =====================================================
+    // 🎟️ CUSTOMIZE YOUR DISCOUNT CODES HERE
+    // =====================================================
+    // type: 'percent' (% off) OR 'fixed' (EGP off)
+    // value: number (e.g. 10 for 10%, or 50 for 50 EGP)
+    // minOrder: minimum cart total in EGP (0 = no minimum)
+    // active: true (working) OR false (disabled)
+    const DISCOUNT_CODES = {
+      'NEWYEAR2027': { type: 'fixed', value: 100,  minOrder: 300,    active: true },
+      'REVIEW':   { type: 'percent',   value: 5,  minOrder: 0,  active: true },
+      'SAMAK':       { type: 'percent', value: 10,  minOrder: 1000, active: true },
+      'RAMADAN':   { type: 'fixed',   value: 100, minOrder: 800,  active: false }
+    };
+
+    let appliedDiscountCode = null;
 
  const GAMES_DATA = [
   {
@@ -2026,15 +2172,107 @@
       shoppingCart = shoppingCart.filter(item => item.uid !== uid);
       updateCartUI();
     }
+    function getCartTotals() {
+      const subtotal = shoppingCart.reduce((acc, item) => acc + item.price, 0);
+      let discount = 0;
+      let codeObj = appliedDiscountCode ? DISCOUNT_CODES[appliedDiscountCode] : null;
+
+      if (codeObj && codeObj.active && subtotal >= (codeObj.minOrder || 0)) {
+        discount = codeObj.type === 'percent'
+          ? Math.round(subtotal * (codeObj.value / 100))
+          : codeObj.value;
+        discount = Math.min(discount, subtotal);
+      } else if (appliedDiscountCode) {
+        appliedDiscountCode = null;
+        const msgEl = document.getElementById('discountMessage');
+        const removeBtn = document.getElementById('removeDiscountBtn');
+        if (msgEl) msgEl.classList.add('hidden');
+        if (removeBtn) removeBtn.classList.add('hidden');
+      }
+
+      return { subtotal, discount, total: Math.max(0, subtotal - discount) };
+    }
+
+    function applyDiscountCode() {
+      const inputEl = document.getElementById('discountCodeInput');
+      const msgEl = document.getElementById('discountMessage');
+      const removeBtn = document.getElementById('removeDiscountBtn');
+      if (!inputEl || !msgEl) return;
+
+      const rawCode = inputEl.value.trim().toUpperCase();
+      if (!rawCode) {
+        msgEl.textContent = 'Please type a discount code first.';
+        msgEl.className = 'text-[11px] font-bold text-rose-400';
+        return;
+      }
+
+      const rule = DISCOUNT_CODES[rawCode];
+      if (!rule || !rule.active) {
+        appliedDiscountCode = null;
+        removeBtn?.classList.add('hidden');
+        msgEl.textContent = 'Invalid or expired discount code.';
+        msgEl.className = 'text-[11px] font-bold text-rose-400';
+        updateCartUI();
+        return;
+      }
+
+      const subtotal = shoppingCart.reduce((acc, item) => acc + item.price, 0);
+      if (subtotal < (rule.minOrder || 0)) {
+        appliedDiscountCode = null;
+        removeBtn?.classList.add('hidden');
+        msgEl.textContent = `Minimum order for ${rawCode} is ${rule.minOrder.toLocaleString()} EGP.`;
+        msgEl.className = 'text-[11px] font-bold text-amber-300';
+        updateCartUI();
+        return;
+      }
+
+      appliedDiscountCode = rawCode;
+      removeBtn?.classList.remove('hidden');
+      const label = rule.type === 'percent' ? `${rule.value}% OFF` : `${rule.value} EGP OFF`;
+      msgEl.textContent = `🎉 Code ${rawCode} applied (${label})!`;
+      msgEl.className = 'text-[11px] font-bold text-emerald-400';
+      updateCartUI();
+      showNotification(`Discount code ${rawCode} applied!`);
+    }
+
+    function removeDiscountCode() {
+      appliedDiscountCode = null;
+      const inputEl = document.getElementById('discountCodeInput');
+      const msgEl = document.getElementById('discountMessage');
+      const removeBtn = document.getElementById('removeDiscountBtn');
+      if (inputEl) inputEl.value = '';
+      if (msgEl) msgEl.classList.add('hidden');
+      if (removeBtn) removeBtn.classList.add('hidden');
+      updateCartUI();
+      showNotification('Discount code removed.');
+    }
 
     function updateCartUI() {
       const countEl = document.getElementById('headerCartCount');
       const container = document.getElementById('cartItemsContainer');
       const totalEl = document.getElementById('cartTotalDisplay');
+      const subtotalRow = document.getElementById('cartSubtotalRow');
+      const subtotalEl = document.getElementById('cartSubtotalDisplay');
+      const discountRow = document.getElementById('cartDiscountRow');
+      const discountLabelEl = document.getElementById('cartDiscountLabel');
+      const discountEl = document.getElementById('cartDiscountDisplay');
 
       if (countEl) countEl.textContent = shoppingCart.length;
-      const sum = shoppingCart.reduce((acc, item) => acc + item.price, 0);
-      if (totalEl) totalEl.textContent = sum.toLocaleString() + ' EGP';
+
+      const { subtotal, discount, total } = getCartTotals();
+      if (totalEl) totalEl.textContent = total.toLocaleString() + ' EGP';
+
+      if (discount > 0 && appliedDiscountCode) {
+        subtotalRow?.classList.remove('hidden');
+        discountRow?.classList.remove('hidden');
+        if (subtotalEl) subtotalEl.textContent = subtotal.toLocaleString() + ' EGP';
+        if (discountLabelEl) discountLabelEl.textContent = `Discount (${appliedDiscountCode}):`;
+        if (discountEl) discountEl.textContent = `-${discount.toLocaleString()} EGP`;
+      } else {
+        subtotalRow?.classList.add('hidden');
+        discountRow?.classList.add('hidden');
+      }
+
       if (!container) return;
 
       if (shoppingCart.length === 0) {
@@ -2070,8 +2308,7 @@
       drawer.classList.toggle('translate-x-full', !open);
     }
 
-
-// GOOGLE SHEETS ORDERS LINKER + WHATSAPP ORDERS
+    // GOOGLE SHEETS ORDERS LINKER + WHATSAPP ORDERS
     const ORDERS_TAB_URL = 'https://script.google.com/macros/s/AKfycbxw6cFjQBIZ9LjIUZ12BXQHjBCWUchCnLAsVqkGLWCf_H5b7l5pL2FgkX4LqH0IAFOc7A/exec';
     function sendOrderToSheet(phoneText, itemsText, totalPrice, paymentMethod, hotlineNumber) {
       if (!ORDERS_TAB_URL || ORDERS_TAB_URL.includes('PASTE_YOUR')) return;
@@ -2092,7 +2329,9 @@
     function checkoutDirectlyToSheet() {
       if (shoppingCart.length === 0) return showNotification('Please add an item to your cart first!');
 
+      const nameEl = document.getElementById('customerNameInput');
       const phoneEl = document.getElementById('customerPhoneInput');
+      const customerName = (nameEl?.value || '').trim();
       const customerPhone = (phoneEl?.value || '').trim();
       if (!customerPhone) {
         phoneEl?.focus();
@@ -2102,13 +2341,16 @@
       const payment = document.getElementById('checkoutPaymentSelect').value;
       const hotlineEl = document.querySelector('input[name="whatsappHotline"]:checked');
       const hotline = hotlineEl ? hotlineEl.value : '201021020388';
-      const total = shoppingCart.reduce((acc, item) => acc + item.price, 0);
-      const itemsList = shoppingCart.map(item => `${item.title} (${item.variant})`).join(' | ');
+      const { discount, total } = getCartTotals();
 
-      sendOrderToSheet(customerPhone, itemsList, total, payment, hotline);
+      const promoTag = appliedDiscountCode ? ` [Code: ${appliedDiscountCode} -${discount} EGP]` : '';
+      const itemsList = shoppingCart.map(item => `${item.title} (${item.variant})`).join(' | ') + promoTag;
+      const contactInfo = customerName ? `${customerName} (${customerPhone})` : customerPhone;
+
+      sendOrderToSheet(contactInfo, itemsList, total, payment, hotline);
 
       shoppingCart = [];
-      updateCartUI();
+      removeDiscountCode();
       toggleCartDrawer(false);
       showNotification('Order sent! We will message ' + customerPhone + ' shortly.');
     }
@@ -2116,28 +2358,38 @@
     function checkoutOnWhatsApp() {
       if (shoppingCart.length === 0) return showNotification('Please add an item to your cart first!');
 
+      const customerName = (document.getElementById('customerNameInput')?.value || '').trim();
       const customerPhone = (document.getElementById('customerPhoneInput')?.value || '').trim();
       const payment = document.getElementById('checkoutPaymentSelect').value;
       const hotlineEl = document.querySelector('input[name="whatsappHotline"]:checked');
       const hotline = hotlineEl ? hotlineEl.value : '201021020388';
-      const total = shoppingCart.reduce((acc, item) => acc + item.price, 0);
-      const itemsList = shoppingCart.map(item => `${item.title} (${item.variant})`).join(' | ');
+      const { subtotal, discount, total } = getCartTotals();
 
-      sendOrderToSheet(customerPhone || 'Via WhatsApp', itemsList, total, payment, hotline);
+      const promoTag = appliedDiscountCode ? ` [Code: ${appliedDiscountCode} -${discount} EGP]` : '';
+      const itemsList = shoppingCart.map(item => `${item.title} (${item.variant})`).join(' | ') + promoTag;
+      const contactInfo = customerName ? `${customerName} (${customerPhone || 'WhatsApp'})` : (customerPhone || 'Via WhatsApp');
+
+      sendOrderToSheet(contactInfo, itemsList, total, payment, hotline);
 
       const lines = [
-        '🎮 *NEW ORDER — LEVEL UP ZONE* 🇪🇬',
+        '🎆 *NEW ORDER — LEVEL UP ZONE (2027)* 🇪🇬',
         '━━━━━━━━━━━━━━━━━━━━━',
         ...shoppingCart.map((item, idx) => `${idx + 1}. *${item.title}* (${item.variant}) — *${item.price.toLocaleString()} EGP*`),
         '━━━━━━━━━━━━━━━━━━━━━',
-        `*Total Amount:* ${total.toLocaleString()} EGP`,
+        ...(discount > 0 ? [
+          `Subtotal: ${subtotal.toLocaleString()} EGP`,
+          `🎟️ *Promo Code (${appliedDiscountCode}):* -${discount.toLocaleString()} EGP`
+        ] : []),
+        `💰 *Final Total:* ${total.toLocaleString()} EGP`,
         `💳 *Payment Method:* ${payment}`,
+        ...(customerName ? [`👤 *Name:* ${customerName}`] : []),
         ...(customerPhone ? [`📱 *Customer Phone:* ${customerPhone}`] : []),
-        '📸 Sending payment screenshot for Fast & Gurranteed activation!'
+        '📸 Sending payment screenshot for fast activation!'
       ];
 
       window.open('https://wa.me/' + hotline + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
     }
+
     function whatsappGameDirect(gameId) {
       const game = GAMES_DATA.find(g => g.id === gameId);
       if (!game) return;
@@ -2243,6 +2495,49 @@
     renderBundles();
     renderServices();
     updateCartUI();
+        // Lightweight New Year 2027 Gold & Neon Purple Sparkles
+    (function initNewYearSparkles() {
+      const canvas = document.getElementById('nySparklesCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w, h;
+      const colors = ['#facc15', '#fde047', '#c084fc', '#a855f7', '#ffffff'];
+      const particles = Array.from({ length: 32 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 2 + 1,
+        vy: Math.random() * 0.45 + 0.15,
+        vx: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.6 + 0.2,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.y += p.vy;
+          p.x += p.vx;
+          if (p.y > h) { p.y = -5; p.x = Math.random() * w; }
+          if (p.x > w) p.x = 0;
+          if (p.x < 0) p.x = w;
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
   </script>
 </body>
 </html>
